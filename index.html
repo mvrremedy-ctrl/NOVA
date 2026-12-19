@@ -203,7 +203,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
  </div>
  <div class="card">
   <h2>Reminders</h2><p class="small muted">Allow notifications, then add a reminder date and time to a task, event, or schedule block. In this first stage, reminders are checked while NOVA is running. Background and closed-app delivery will be added through the Android and push versions.</p>
-  <button class="btn" onclick="enableNotifications()">Enable notifications</button>
+  <div class="actions"><button class="btn" onclick="enableNotifications()">Enable notifications</button><button class="btn primary" onclick="testReminderNotification()">Test notification</button></div>
   <div class="small muted" id="reminderStatus" style="margin-top:9px">Reminder permission not checked yet.</div>
  </div>
  <div class="card">
@@ -430,7 +430,15 @@ function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer();$("timerStart
 function toggleStopwatch(){if(stopwatchRunning){clearInterval(stopwatchInterval);stopwatchRunning=false}else{const start=Date.now()-stopwatchMs;stopwatchRunning=true;stopwatchInterval=setInterval(()=>{stopwatchMs=Date.now()-start;updateStopwatch()},100)}}
 function updateStopwatch(){const t=stopwatchMs/1000,m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t*10)%10);$("stopwatchDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d}
 function resetStopwatch(){clearInterval(stopwatchInterval);stopwatchRunning=false;stopwatchMs=0;updateStopwatch()}
-async async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Add a date and time to a task, event, or schedule reminder.");checkDueReminders()}else alert("Notification permission was not granted.")}
+async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Add a date and time to a task, event, or schedule reminder.");checkDueReminders()}else alert("Notification permission was not granted.")}
+async function testReminderNotification(){
+ if(!("Notification" in window)){alert("Notifications are not supported in this browser. Try opening NOVA in Chrome.");$("reminderStatus").textContent="This browser does not support notifications.";return}
+ let permission=Notification.permission;
+ if(permission==="default")permission=await Notification.requestPermission();
+ if(permission!=="granted"){$("reminderStatus").textContent="Notifications are blocked. Allow them in your browser or Android site settings, then test again.";alert("Notifications are not allowed yet. Please allow notification permission and try again.");return}
+ try{new Notification("NOVA test notification",{body:"Success! Your device can display NOVA notifications.",tag:"nova-test"});$("reminderStatus").textContent="Test sent. If you saw a notification, this device allows NOVA notifications.";alert("Test notification sent. Check your notification shade.");}
+ catch(e){$("reminderStatus").textContent="Could not display the test notification: "+e.message;alert("Could not show notification. Try opening NOVA in Chrome.");}
+}
 function checkDueReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=Date.now();data.remindersFired=Array.isArray(data.remindersFired)?data.remindersFired:[];let changed=false;items.forEach(x=>{if(!x.reminderAt||x.done||!["task","event","schedule"].includes(x.type)||data.remindersFired.includes(x.id))return;const due=new Date(x.reminderAt).getTime();if(Number.isFinite(due)&&due<=now){try{new Notification("NOVA reminder",{body:x.title,tag:"nova-"+x.id});data.remindersFired.push(x.id);changed=true}catch(e){console.warn("NOVA reminder:",e)}}});if(changed)localStorage.setItem(EXTRA,JSON.stringify(data))}
 function exportData(){
  const backup={app:"NOVA",version:"4.0",exportedAt:new Date().toISOString(),items,extra:data};
