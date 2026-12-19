@@ -1,4 +1,4 @@
-NOVA 5.0 PWA starter
+NOVA 4.0 PWA starter
 ====================
 
 Files:
