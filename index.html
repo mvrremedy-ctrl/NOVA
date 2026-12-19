@@ -308,7 +308,7 @@ function saveEditor(e){
  const obj={id:id||uid(),type,title:$("editTitle").value.trim(),content:$("editContent").value.trim(),category:$("editCategory").value.trim(),date:$("editDate").value,time:$("editTime").value,endTime:$("editEndTime").value,reminderAt:$("editReminder").value,priority:$("editPriority").value,target:Number($("editTarget").value)||0,done:false,createdAt:Date.now()};
  if(!obj.title)return;
  const old=items.find(x=>x.id===id);
- if(old){Object.assign(old,obj,{done:old.done,pinned:old.pinned,createdAt:old.createdAt,checks:old.checks||[]})}
+ if(old){if(old.reminderAt!==obj.reminderAt){data.remindersFired=(data.remindersFired||[]).filter(key=>key!==id)}Object.assign(old,obj,{done:old.done,pinned:old.pinned,createdAt:old.createdAt,checks:old.checks||[]})}
  else items.unshift(obj);
  closeEditor();saveAll();
 }
