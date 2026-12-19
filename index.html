@@ -56,7 +56,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
 .pill{display:inline-block;font-size:11px;color:#d9c7ff;background:#352354;border-radius:30px;padding:4px 8px;margin:5px 4px 0 0}
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 8px}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0d0a16ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
-.navinner{width:min(700px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.navinner{width:min(700px,100%);display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .nav button{background:transparent;border:0;color:var(--muted);padding:8px 2px;border-radius:12px;font-size:11px}
 .nav button span{display:block;font-size:19px;margin-bottom:3px}
 .nav button.active{color:white;background:#302044}
@@ -159,6 +159,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
  <div class="card"><h2>Goals</h2><button class="btn" onclick="openEditor('goal')">＋ Add goal</button><div id="goalsList" class="list" style="margin-top:12px"></div></div>
 </section>
 
+<section id="more" class="page">
+ <h1>More</h1><div class="muted small">Your tools and personal settings</div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card"><h2>Habits & Goals</h2><p class="small muted">Build routines and track your progress.</p><button class="btn primary" onclick="showPage('habits')">Open habits →</button></div>
+  <div class="card"><h2>Focus Center</h2><p class="small muted">Pomodoro timer and stopwatch.</p><button class="btn primary" onclick="showPage('focus')">Open focus →</button></div>
+  <div class="card"><h2>Weather</h2><p class="small muted">Current conditions and a 5-day forecast.</p><button class="btn primary" onclick="showPage('weather')">Open weather →</button></div>
+  <div class="card"><h2>Settings</h2><p class="small muted">Themes, reminders, backup and storage.</p><button class="btn primary" onclick="showPage('settings')">Open settings →</button></div>
+ </div>
+</section>
+
 <section id="focus" class="page">
  <h1>Focus Center</h1><div class="muted small">Protect your attention</div>
  <div class="card" style="margin-top:14px">
@@ -214,6 +224,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
  <button data-page="schedule" onclick="showPage('schedule')"><span>◷</span>Plan</button>
  <button data-page="notes" onclick="showPage('notes')"><span>▤</span>Notes</button>
  <button data-page="tasks" onclick="showPage('tasks')"><span>✓</span>Tasks</button>
+ <button data-page="more" onclick="showPage('more')"><span>⋯</span>More</button>
 </div></nav>
 
 <div class="modal" id="editorModal" onclick="if(event.target===this)closeEditor()">
