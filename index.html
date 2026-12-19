@@ -202,8 +202,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <button class="btn ghost" style="margin-top:8px" onclick="clearWallpaper()">Remove wallpaper</button>
  </div>
  <div class="card">
-  <h2>Reminders</h2><p class="small muted">Notifications work while NOVA is open, after you grant permission. Browser background reminders are not guaranteed.</p>
+  <h2>Reminders</h2><p class="small muted">Allow notifications, then add a reminder date and time to a task, event, or schedule block. In this first stage, reminders are checked while NOVA is running. Background and closed-app delivery will be added through the Android and push versions.</p>
   <button class="btn" onclick="enableNotifications()">Enable notifications</button>
+  <div class="small muted" id="reminderStatus" style="margin-top:9px">Reminder permission not checked yet.</div>
  </div>
  <div class="card">
   <h2>Backup & restore</h2><p class="small muted">Export your NOVA data as a JSON backup, or restore a previous backup.</p>
@@ -237,6 +238,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
    <div id="categoryField"><label>Category</label><input id="editCategory" placeholder="Personal, work, ideas..."></div>
    <div id="dateField"><label>Date</label><input type="date" id="editDate"></div>
    <div id="timeField"><label>Time</label><input type="time" id="editTime"></div>
+   <div id="reminderField"><label>Reminder (optional)</label><input type="datetime-local" id="editReminder"><div class="small muted">Choose when NOVA should remind you. Keep blank for no reminder.</div></div>
    <div id="endTimeField"><label>End time</label><input type="time" id="editEndTime"></div>
    <div id="priorityField"><label>Priority</label><select id="editPriority"><option>Normal</option><option>Low</option><option>High</option><option>Urgent</option></select></div>
    <div id="goalField"><label>Target (number)</label><input type="number" min="1" id="editTarget" placeholder="e.g. 30"></div>
@@ -285,12 +287,14 @@ function openEditor(type,id=null){
  $("editDate").value=item?.date||today();
  $("editTime").value=item?.time||"";
  $("editEndTime").value=item?.endTime||"";
+ $("editReminder").value=item?.reminderAt||"";
  $("editPriority").value=item?.priority||"Normal";
  $("editTarget").value=item?.target||"";
  $("contentField").style.display=["note","journal","goal"].includes(type)?"block":"none";
  $("categoryField").style.display=["note","journal"].includes(type)?"block":"none";
  $("dateField").style.display=["task","event","schedule"].includes(type)?"block":"none";
  $("timeField").style.display=["event","schedule"].includes(type)?"block":"none";
+ $("reminderField").style.display=["task","event","schedule"].includes(type)?"block":"none";
  $("endTimeField").style.display=type==="schedule"?"block":"none";
  $("priorityField").style.display=type==="task"?"block":"none";
  $("goalField").style.display=type==="goal"?"block":"none";
@@ -301,7 +305,7 @@ function closeEditor(){$("editorModal").classList.remove("show")}
 function saveEditor(e){
  e.preventDefault();
  const type=$("editType").value,id=$("editId").value;
- const obj={id:id||uid(),type,title:$("editTitle").value.trim(),content:$("editContent").value.trim(),category:$("editCategory").value.trim(),date:$("editDate").value,time:$("editTime").value,endTime:$("editEndTime").value,priority:$("editPriority").value,target:Number($("editTarget").value)||0,done:false,createdAt:Date.now()};
+ const obj={id:id||uid(),type,title:$("editTitle").value.trim(),content:$("editContent").value.trim(),category:$("editCategory").value.trim(),date:$("editDate").value,time:$("editTime").value,endTime:$("editEndTime").value,reminderAt:$("editReminder").value,priority:$("editPriority").value,target:Number($("editTarget").value)||0,done:false,createdAt:Date.now()};
  if(!obj.title)return;
  const old=items.find(x=>x.id===id);
  if(old){Object.assign(old,obj,{done:old.done,pinned:old.pinned,createdAt:old.createdAt,checks:old.checks||[]})}
@@ -320,7 +324,7 @@ function cardHTML(x,actions=""){
  const done=x.done?" done":"";
  return `<div class="item${done}"><div class="row"><div class="itemtitle">${safe(x.title)}</div><div class="actions">${actions}</div></div>
  ${x.content?`<p class="muted">${safe(x.content)}</p>`:""}
- <div>${x.category?`<span class="pill">${safe(x.category)}</span>`:""}${x.priority&&x.type==="task"?`<span class="pill">${safe(x.priority)}</span>`:""}${x.date?`<span class="pill">${safe(x.date)}</span>`:""}${x.time?`<span class="pill">${safe(x.time)}${x.endTime?"–"+safe(x.endTime):""}</span>`:""}</div></div>`;
+ <div>${x.category?`<span class="pill">${safe(x.category)}</span>`:""}${x.priority&&x.type==="task"?`<span class="pill">${safe(x.priority)}</span>`:""}${x.date?`<span class="pill">${safe(x.date)}</span>`:""}${x.time?`<span class="pill">${safe(x.time)}${x.endTime?"–"+safe(x.endTime):""}</span>`:""}${x.reminderAt?`<span class="pill">🔔 ${safe(x.reminderAt.replace("T"," "))}</span>`:""}</div></div>`;
 }
 function renderHome(){
  const tasks=items.filter(x=>x.type==="task"),notes=items.filter(x=>["note","journal"].includes(x.type)),events=items.filter(x=>x.type==="event"&&x.date===today());
@@ -426,7 +430,8 @@ function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer();$("timerStart
 function toggleStopwatch(){if(stopwatchRunning){clearInterval(stopwatchInterval);stopwatchRunning=false}else{const start=Date.now()-stopwatchMs;stopwatchRunning=true;stopwatchInterval=setInterval(()=>{stopwatchMs=Date.now()-start;updateStopwatch()},100)}}
 function updateStopwatch(){const t=stopwatchMs/1000,m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t*10)%10);$("stopwatchDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d}
 function resetStopwatch(){clearInterval(stopwatchInterval);stopwatchRunning=false;stopwatchMs=0;updateStopwatch()}
-async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}const p=await Notification.requestPermission();alert(p==="granted"?"Notifications enabled while NOVA is open.":"Notification permission was not granted.")}
+async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Add a date and time to a task, event, or schedule reminder.");checkDueReminders()}else alert("Notification permission was not granted.")}
+function checkDueReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=Date.now();data.remindersFired=Array.isArray(data.remindersFired)?data.remindersFired:[];let changed=false;items.forEach(x=>{if(!x.reminderAt||x.done||!["task","event","schedule"].includes(x.type)||data.remindersFired.includes(x.id))return;const due=new Date(x.reminderAt).getTime();if(Number.isFinite(due)&&due<=now){try{new Notification("NOVA reminder",{body:x.title,tag:"nova-"+x.id});data.remindersFired.push(x.id);changed=true}catch(e){console.warn("NOVA reminder:",e)}}});if(changed)localStorage.setItem(EXTRA,JSON.stringify(data))}
 function exportData(){
  const backup={app:"NOVA",version:"4.0",exportedAt:new Date().toISOString(),items,extra:data};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
@@ -441,6 +446,8 @@ function clearAllData(){if(!confirm("This permanently deletes all notes, tasks, 
 function renderAllSafe(){renderAll()}
 $("scheduleDate").value=today();
 applyTheme();updateClock();setInterval(updateClock,1000);updateTimer();renderAll();
+setInterval(checkDueReminders,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
+if("Notification"in window&&Notification.permission==="granted")$("reminderStatus").textContent="Notifications allowed on this device.";
 
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", (event) => {
