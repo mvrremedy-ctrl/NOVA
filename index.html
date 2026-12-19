@@ -430,16 +430,22 @@ function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer();$("timerStart
 function toggleStopwatch(){if(stopwatchRunning){clearInterval(stopwatchInterval);stopwatchRunning=false}else{const start=Date.now()-stopwatchMs;stopwatchRunning=true;stopwatchInterval=setInterval(()=>{stopwatchMs=Date.now()-start;updateStopwatch()},100)}}
 function updateStopwatch(){const t=stopwatchMs/1000,m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t*10)%10);$("stopwatchDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d}
 function resetStopwatch(){clearInterval(stopwatchInterval);stopwatchRunning=false;stopwatchMs=0;updateStopwatch()}
-async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser.");return}const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Add a date and time to a task, event, or schedule reminder.");checkDueReminders()}else alert("Notification permission was not granted.")}
-async function testReminderNotification(){
- if(!("Notification" in window)){alert("Notifications are not supported in this browser. Try opening NOVA in Chrome.");$("reminderStatus").textContent="This browser does not support notifications.";return}
- let permission=Notification.permission;
- if(permission==="default")permission=await Notification.requestPermission();
- if(permission!=="granted"){$("reminderStatus").textContent="Notifications are blocked. Allow them in your browser or Android site settings, then test again.";alert("Notifications are not allowed yet. Please allow notification permission and try again.");return}
- try{new Notification("NOVA test notification",{body:"Success! Your device can display NOVA notifications.",tag:"nova-test"});$("reminderStatus").textContent="Test sent. If you saw a notification, this device allows NOVA notifications.";alert("Test notification sent. Check your notification shade.");}
- catch(e){$("reminderStatus").textContent="Could not display the test notification: "+e.message;alert("Could not show notification. Try opening NOVA in Chrome.");}
+async async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser. Try opening NOVA in Chrome.");$("reminderStatus").textContent="This browser does not support notifications.";return}try{const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Use Test notification to check delivery.");checkDueReminders()}else alert("Notification permission was not granted. Allow notifications in Android and Chrome settings.")}catch(e){$("reminderStatus").textContent="Permission request failed: "+e.message;alert("Could not request notification permission.")}}
+async async function testReminderNotification(){
+ if(!("Notification" in window)){$("reminderStatus").textContent="This browser does not support notifications. Open NOVA in Chrome.";alert("Notifications are not supported in this browser. Try Chrome.");return}
+ try{
+  let permission=Notification.permission;
+  if(permission==="default")permission=await Notification.requestPermission();
+  if(permission!=="granted"){$("reminderStatus").textContent="Notifications are blocked. Allow them in Android and Chrome site settings, then test again.";alert("Notifications are not allowed. Please enable them in settings and try again.");return}
+  if(!("serviceWorker" in navigator))throw new Error("Service workers are not supported in this browser.");
+  const registration=await navigator.serviceWorker.ready;
+  if(!registration.showNotification)throw new Error("This browser cannot display service-worker notifications.");
+  await registration.showNotification("NOVA test notification",{body:"Success! Your device can display NOVA notifications.",tag:"nova-test",icon:"./icons/icon-192.png",badge:"./icons/icon-192.png"});
+  $("reminderStatus").textContent="Test notification requested. Check your Android notification shade.";
+  alert("NOVA sent a test notification. Check your notification shade.");
+ }catch(e){$("reminderStatus").textContent="Notification test failed: "+e.message;alert("Notification test failed: "+e.message);}
 }
-function checkDueReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=Date.now();data.remindersFired=Array.isArray(data.remindersFired)?data.remindersFired:[];let changed=false;items.forEach(x=>{if(!x.reminderAt||x.done||!["task","event","schedule"].includes(x.type)||data.remindersFired.includes(x.id))return;const due=new Date(x.reminderAt).getTime();if(Number.isFinite(due)&&due<=now){try{new Notification("NOVA reminder",{body:x.title,tag:"nova-"+x.id});data.remindersFired.push(x.id);changed=true}catch(e){console.warn("NOVA reminder:",e)}}});if(changed)localStorage.setItem(EXTRA,JSON.stringify(data))}
+async function checkDueReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=Date.now();data.remindersFired=Array.isArray(data.remindersFired)?data.remindersFired:[];let changed=false;let registration=null;try{registration=await navigator.serviceWorker.ready}catch(e){console.warn("NOVA service worker unavailable:",e)}for(const x of items){if(!x.reminderAt||x.done||!["task","event","schedule"].includes(x.type)||data.remindersFired.includes(x.id))continue;const due=new Date(x.reminderAt).getTime();if(Number.isFinite(due)&&due<=now){try{if(registration&&registration.showNotification){await registration.showNotification("NOVA reminder",{body:x.title,tag:"nova-"+x.id,icon:"./icons/icon-192.png",badge:"./icons/icon-192.png"})}else{new Notification("NOVA reminder",{body:x.title,tag:"nova-"+x.id})}data.remindersFired.push(x.id);changed=true}catch(e){console.warn("NOVA reminder:",e)}}}if(changed)localStorage.setItem(EXTRA,JSON.stringify(data))}
 function exportData(){
  const backup={app:"NOVA",version:"4.0",exportedAt:new Date().toISOString(),items,extra:data};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
