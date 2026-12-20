@@ -638,7 +638,7 @@ function toggleTimer(){
 }
 function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
 function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer();$("timerStart").textContent="Start"}
-function toggleStopwatch(){if(stopwatchRunning){clearInterval(stopwatchInterval);stopwatchRunning=false}else{const start=Date.now()-stopwatchMs;stopwatchRunning=true;stopwatchInterval=setInterval(()=>{stopwatchMs=Date.now()-start;updateStopwatch()},100)}}
+function toggleStopwatch(){if(stopwatchRunning){clearInterval(stopwatchInterval);stopwatchRunning=false}else{const start=Date.now()-stopwatchMs;stopwatchRunning=true;stopwatchInterval=setInterval(()=>{stopwatchMs=Date.now()-start;updateStopwatch()},250)}}
 function updateStopwatch(){const t=stopwatchMs/1000,m=Math.floor(t/60),s=Math.floor(t%60),d=Math.floor((t*10)%10);$("stopwatchDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d}
 function resetStopwatch(){clearInterval(stopwatchInterval);stopwatchRunning=false;stopwatchMs=0;updateStopwatch()}
 async function enableNotifications(){if(!("Notification"in window)){alert("Notifications are not supported in this browser. Try opening NOVA in Chrome.");$("reminderStatus").textContent="This browser does not support notifications.";return}try{const p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Notifications allowed on this device.":"Notification permission: "+p;if(p==="granted"){alert("Notifications enabled. Use Test notification to check delivery.");checkDueReminders()}else alert("Notification permission was not granted. Allow notifications in Android and Chrome settings.")}catch(e){$("reminderStatus").textContent="Permission request failed: "+e.message;alert("Could not request notification permission.")}}
@@ -670,8 +670,8 @@ function importData(e){
 function clearAllData(){if(!confirm("This permanently deletes all notes, tasks, events, habits and settings from this browser. Continue?"))return;if(!confirm("Are you absolutely sure? Export a backup first if needed."))return;localStorage.removeItem(KEY);localStorage.removeItem(EXTRA);items=[];data={};location.reload()}
 function renderAllSafe(){renderAll()}
 $("scheduleDate").value=today();
-$("financeDate").value=today();applyTheme();updateClock();setInterval(updateClock,1000);updateTimer();renderAll();
-setInterval(checkDueReminders,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
+$("financeDate").value=today();applyTheme();updateClock();let clockInterval=document.hidden?null:setInterval(updateClock,1000);updateTimer();renderAll();
+setInterval(checkDueReminders,15000);document.addEventListener("visibilitychange",()=>{if(document.hidden){if(clockInterval)clearInterval(clockInterval);clockInterval=null;}else{if(!clockInterval)clockInterval=setInterval(updateClock,1000);updateClock();checkDueReminders();}});
 if("Notification"in window&&Notification.permission==="granted")$("reminderStatus").textContent="Notifications allowed on this device.";
 
 let deferredInstallPrompt = null;
