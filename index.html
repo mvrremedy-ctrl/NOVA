@@ -118,6 +118,13 @@ input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px
 
 /* NOVA 6.0 premium interaction layer */
 :root{--accent:#a56bff;--accent2:#6734d7}
+.logo{background:linear-gradient(145deg,var(--accent),var(--accent2) 72%)!important;box-shadow:0 8px 30px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 1px 0 #ffffff66!important}
+.btn.primary{background:linear-gradient(120deg,var(--accent2),var(--accent))!important;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px 0 #ffffff30!important}
+.nav button.active{background:linear-gradient(135deg,var(--accent2),var(--accent))!important;box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
+.hero,.focus-summary{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.swatch{cursor:pointer;transition:transform .15s ease,outline .15s ease}
+.swatch:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
 body{background:radial-gradient(ellipse at 15% -10%,#6931a833,transparent 38%),radial-gradient(ellipse at 100% 25%,#3d2b8050,transparent 34%),#090711}
 .app{max-width:620px;padding-top:18px}
 .brand{gap:12px;font-size:21px;letter-spacing:2px}
@@ -288,13 +295,13 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
 <section id="settings" class="page">
  <h1>Settings</h1><div class="muted small">Make NOVA feel like yours</div>
  <div class="card" style="margin-top:14px">
-  <h2>Appearance</h2><label>Accent color</label><div class="colorrow">
-   <button class="swatch" style="background:#a970ff" onclick="setAccent('#a970ff','#7138d8')"></button>
+  <h2>Appearance</h2><label>Accent color</label><div class="colorrow" id="accentChoices">
+   <button class="swatch" aria-label="Purple accent" style="background:#a970ff" onclick="setAccent('#a970ff','#7138d8')"></button>
    <button class="swatch" style="background:#43b7ff" onclick="setAccent('#43b7ff','#1766b5')"></button>
    <button class="swatch" style="background:#ff65ad" onclick="setAccent('#ff65ad','#b52d70')"></button>
    <button class="swatch" style="background:#54d6a1" onclick="setAccent('#54d6a1','#16865b')"></button>
    <button class="swatch" style="background:#ffad55" onclick="setAccent('#ffad55','#b65a1c')"></button>
-  </div>
+  </div><div class="small muted" id="accentStatus" aria-live="polite" style="margin-top:7px">Choose an accent color for buttons and highlights.</div>
   <label>Background color</label><input type="color" id="bgColor" value="#090711" onchange="setBackground(this.value)">
   <label>Animated background</label><div class="fieldgrid"><button class="btn" onclick="setAnimatedWallpaper('off')">Off</button><button class="btn" onclick="setAnimatedWallpaper('aurora')">✨ Purple aurora</button><button class="btn" onclick="setAnimatedWallpaper(&quot;network&quot;)">💠 Neon network</button><button class="btn" onclick="setAnimatedWallpaper('galaxy')">🌌 Galaxy</button><button class="btn" onclick="setAnimatedWallpaper('stars')">⭐ Starfield</button><button class="btn" onclick="setAnimatedWallpaper('ocean')">🌊 Deep ocean</button><button class="btn" onclick="setAnimatedWallpaper('sunset')">🌅 Sunset glow</button></div><div class="small muted" id="wallpaperStatus" style="margin-top:9px">Choose a moving background. Your choice is saved on this device.</div>
   <label>Still wallpaper image URL (optional)</label><input id="wallpaperUrl" placeholder="Paste an image URL"><button class="btn" style="margin-top:8px" onclick="setWallpaper()">Apply image</button>
@@ -514,7 +521,7 @@ function updateClock(){
  $("todayLabel").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase();
  const h=d.getHours();$("greeting").textContent=h<12?"Good morning. Make today count.":h<18?"Good afternoon. Keep your momentum.":"Good evening. Take a moment to reset.";
 }
-function setAccent(a,b){document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent2",b);data.accent=[a,b];saveTheme()}
+function setAccent(a,b){document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent2",b);data.accent=[a,b];saveTheme();const choices=$("accentChoices");if(choices){choices.querySelectorAll(".swatch").forEach(btn=>btn.style.outline=btn.getAttribute("onclick")?.includes(a)?"3px solid white":"none")}const status=$("accentStatus");if(status)status.textContent="Accent color applied.";}
 function setBackground(c){document.documentElement.style.setProperty("--bg",c);data.bg=c;saveTheme()}
 function setAnimatedWallpaper(mode){const allowed=["off","aurora","network","galaxy","stars","ocean","sunset"];if(!allowed.includes(mode))mode="off";const layer=$("animatedWallpaper");if(layer)layer.className=mode==="off"?"":mode;data.animatedWallpaper=mode;saveTheme();const labels={off:"Animated background off.",aurora:"Purple aurora enabled.",network:"Neon network background enabled.",galaxy:"Galaxy background enabled.",stars:"Starfield background enabled.",ocean:"Deep ocean background enabled.",sunset:"Sunset glow background enabled."};if($("wallpaperStatus"))$("wallpaperStatus").textContent=labels[mode]}
 function setWallpaper(){const u=$("wallpaperUrl").value.trim();if(!u)return;try{new URL(u);document.documentElement.style.setProperty("--wallpaper",`url("${u.replace(/["']/g,"")}")`);data.wallpaper=u;saveTheme()}catch(e){alert("Please enter a valid image URL.")}}
