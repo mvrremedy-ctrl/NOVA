@@ -240,6 +240,28 @@ input,textarea,select{background:rgba(12,10,20,.78)!important}
 #animatedWallpaper.aurora:after,#animatedWallpaper.galaxy:after,#animatedWallpaper.ocean:after,#animatedWallpaper.sunset:after{filter:blur(16px) saturate(2);opacity:.95}
 @media(max-width:520px){.card{backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15)}}
 
+
+/* NOVA performance pass: reduce GPU-heavy effects on phones */
+@media(max-width:700px){
+  #animatedWallpaper{inset:0!important;filter:saturate(1.35) brightness(1.14)!important}
+  #animatedWallpaper:before,#animatedWallpaper:after{inset:0!important;filter:none!important;opacity:.55!important}
+  #animatedWallpaper .network-lines,#animatedWallpaper .network-nodes{filter:none!important}
+  .card,.item,.home-search,.nav,.modal,.modalbox{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  #animatedWallpaper.stars{animation:none!important}
+  #animatedWallpaper.galaxy:before{animation-duration:90s!important}
+  #animatedWallpaper.galaxy:after{animation-duration:70s!important}
+}
+#animatedWallpaper:before,#animatedWallpaper:after{will-change:transform,opacity}
+body.nova-hidden #animatedWallpaper,
+body.nova-hidden #animatedWallpaper:before,
+body.nova-hidden #animatedWallpaper:after,
+body.nova-hidden #animatedWallpaper .network-art{
+  animation-play-state:paused!important;
+}
+
 </style>
 </head>
 <body>
