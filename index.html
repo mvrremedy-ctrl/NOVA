@@ -153,6 +153,14 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
 @media(max-width:390px){.nav{left:7px;right:7px}.nav button{font-size:9px}.nav button span{font-size:17px}.floating-add{right:14px;bottom:84px}}
 
 /* NOVA animated wallpaper backgrounds */
+#animatedWallpaper .network-art{position:absolute;width:125%;height:125%;left:-12%;top:-12%;opacity:0}
+#animatedWallpaper.network{opacity:1;background:radial-gradient(ellipse at 50% 48%,#073c4a 0%,#031b29 48%,#050a15 100%)}
+#animatedWallpaper.network .network-art{opacity:1;animation:networkFloat 22s ease-in-out infinite alternate}
+#animatedWallpaper.network .network-lines{animation:networkPulse 5s ease-in-out infinite alternate}
+#animatedWallpaper.network .network-nodes{animation:networkPulse 3.5s ease-in-out infinite alternate}
+@keyframes networkFloat{from{transform:translate3d(-1.5%,1%,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
+@keyframes networkPulse{from{opacity:.55}to{opacity:1}}
+
 #animatedWallpaper{position:fixed;inset:-12%;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;overflow:hidden}
 #animatedWallpaper:before,#animatedWallpaper:after{content:"";position:absolute;inset:-20%;border-radius:50%;filter:blur(48px);opacity:.7;will-change:transform}
 #animatedWallpaper.aurora{opacity:1;background:radial-gradient(ellipse at 20% 35%,#7838c966,transparent 42%),radial-gradient(ellipse at 75% 25%,#2463a955,transparent 38%),radial-gradient(ellipse at 55% 85%,#b03c9b44,transparent 42%);animation:wallDrift 18s ease-in-out infinite alternate}
@@ -172,7 +180,7 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
 </style>
 </head>
 <body>
-<div id="animatedWallpaper" aria-hidden="true"></div>
+<div id="animatedWallpaper" aria-hidden="true"><svg class="network-art" viewBox="0 0 900 1500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="netLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d9ed" stop-opacity=".08"/><stop offset=".5" stop-color="#39e9e0" stop-opacity=".72"/><stop offset="1" stop-color="#6b8cff" stop-opacity=".18"/></linearGradient><filter id="netGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="network-lines" fill="none" stroke="url(#netLine)" stroke-width="3" filter="url(#netGlow)"><path d="M-80 120 L110 40 260 170 430 60 590 190 790 70 990 190 M-80 120 L30 330 220 390 260 170 430 290 590 190 690 390 900 340 M30 330 L-30 560 180 650 220 390 430 290 500 520 690 390 850 560 990 440 M-30 560 L120 800 310 720 500 520 650 730 850 560 1010 770 M120 800 L-20 1010 180 1160 310 720 480 930 650 730 790 990 1010 770 M-20 1010 L90 1330 300 1250 480 930 610 1150 790 990 950 1240 M90 1330 L300 1250 450 1450 610 1150 790 1350 950 1240"/><path d="M110 40 L220 390 180 650 310 720 180 1160 M430 60 L430 290 500 520 480 930 610 1150 M790 70 L690 390 850 560 790 990 950 1240" opacity=".65"/></g><g class="network-nodes" fill="#74fff2" filter="url(#netGlow)"><circle cx="110" cy="40" r="5"/><circle cx="260" cy="170" r="6"/><circle cx="430" cy="60" r="5"/><circle cx="590" cy="190" r="6"/><circle cx="30" cy="330" r="5"/><circle cx="220" cy="390" r="6"/><circle cx="690" cy="390" r="6"/><circle cx="500" cy="520" r="6"/><circle cx="180" cy="650" r="5"/><circle cx="310" cy="720" r="6"/><circle cx="650" cy="730" r="5"/><circle cx="850" cy="560" r="6"/><circle cx="120" cy="800" r="5"/><circle cx="480" cy="930" r="6"/><circle cx="790" cy="990" r="6"/><circle cx="180" cy="1160" r="5"/><circle cx="610" cy="1150" r="6"/><circle cx="300" cy="1250" r="5"/><circle cx="950" cy="1240" r="6"/></g></svg></div>
 <div class="app">
 <header>
  <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">6.0</span></div></div>
@@ -288,7 +296,7 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
    <button class="swatch" style="background:#ffad55" onclick="setAccent('#ffad55','#b65a1c')"></button>
   </div>
   <label>Background color</label><input type="color" id="bgColor" value="#090711" onchange="setBackground(this.value)">
-  <label>Animated background</label><div class="fieldgrid"><button class="btn" onclick="setAnimatedWallpaper('off')">Off</button><button class="btn" onclick="setAnimatedWallpaper('aurora')">✨ Purple aurora</button><button class="btn" onclick="setAnimatedWallpaper('galaxy')">🌌 Galaxy</button><button class="btn" onclick="setAnimatedWallpaper('stars')">⭐ Starfield</button><button class="btn" onclick="setAnimatedWallpaper('ocean')">🌊 Deep ocean</button><button class="btn" onclick="setAnimatedWallpaper('sunset')">🌅 Sunset glow</button></div><div class="small muted" id="wallpaperStatus" style="margin-top:9px">Choose a moving background. Your choice is saved on this device.</div>
+  <label>Animated background</label><div class="fieldgrid"><button class="btn" onclick="setAnimatedWallpaper('off')">Off</button><button class="btn" onclick="setAnimatedWallpaper('aurora')">✨ Purple aurora</button><button class="btn" onclick="setAnimatedWallpaper(&quot;network&quot;)">💠 Neon network</button><button class="btn" onclick="setAnimatedWallpaper('galaxy')">🌌 Galaxy</button><button class="btn" onclick="setAnimatedWallpaper('stars')">⭐ Starfield</button><button class="btn" onclick="setAnimatedWallpaper('ocean')">🌊 Deep ocean</button><button class="btn" onclick="setAnimatedWallpaper('sunset')">🌅 Sunset glow</button></div><div class="small muted" id="wallpaperStatus" style="margin-top:9px">Choose a moving background. Your choice is saved on this device.</div>
   <label>Still wallpaper image URL (optional)</label><input id="wallpaperUrl" placeholder="Paste an image URL"><button class="btn" style="margin-top:8px" onclick="setWallpaper()">Apply image</button>
   <button class="btn ghost" style="margin-top:8px" onclick="clearWallpaper()">Remove image</button>
   <p class="small muted">These animated backgrounds run inside NOVA. A moving Android home-screen wallpaper needs a separate native Android live-wallpaper APK; it cannot be installed as a live wallpaper from this web app alone.</p>
@@ -508,12 +516,12 @@ function updateClock(){
 }
 function setAccent(a,b){document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent2",b);data.accent=[a,b];saveTheme()}
 function setBackground(c){document.documentElement.style.setProperty("--bg",c);data.bg=c;saveTheme()}
-function setAnimatedWallpaper(mode){const allowed=["off","aurora","galaxy","stars","ocean","sunset"];if(!allowed.includes(mode))mode="off";const layer=$("animatedWallpaper");if(layer)layer.className=mode==="off"?"":mode;data.animatedWallpaper=mode;saveTheme();const labels={off:"Animated background off.",aurora:"Purple aurora enabled.",galaxy:"Galaxy background enabled.",stars:"Starfield background enabled.",ocean:"Deep ocean background enabled.",sunset:"Sunset glow background enabled."};if($("wallpaperStatus"))$("wallpaperStatus").textContent=labels[mode]}
+function setAnimatedWallpaper(mode){const allowed=["off","aurora","network","galaxy","stars","ocean","sunset"];if(!allowed.includes(mode))mode="off";const layer=$("animatedWallpaper");if(layer)layer.className=mode==="off"?"":mode;data.animatedWallpaper=mode;saveTheme();const labels={off:"Animated background off.",aurora:"Purple aurora enabled.",network:"Neon network background enabled.",galaxy:"Galaxy background enabled.",stars:"Starfield background enabled.",ocean:"Deep ocean background enabled.",sunset:"Sunset glow background enabled."};if($("wallpaperStatus"))$("wallpaperStatus").textContent=labels[mode]}
 function setWallpaper(){const u=$("wallpaperUrl").value.trim();if(!u)return;try{new URL(u);document.documentElement.style.setProperty("--wallpaper",`url("${u.replace(/["']/g,"")}")`);data.wallpaper=u;saveTheme()}catch(e){alert("Please enter a valid image URL.")}}
 function clearWallpaper(){document.documentElement.style.setProperty("--wallpaper","none");data.wallpaper="";$("wallpaperUrl").value="";saveTheme()}
 function saveTheme(){localStorage.setItem(EXTRA,JSON.stringify(data))}
 function applyTheme(){
- setAnimatedWallpaper(data.animatedWallpaper||"off");
+ setAnimatedWallpaper(data.animatedWallpaper||"network");
  if(data.accent){document.documentElement.style.setProperty("--accent",data.accent[0]);document.documentElement.style.setProperty("--accent2",data.accent[1])}
  if(data.bg){document.documentElement.style.setProperty("--bg",data.bg);$("bgColor").value=data.bg}
  if(data.wallpaper){document.documentElement.style.setProperty("--wallpaper",`url("${data.wallpaper}")`);$("wallpaperUrl").value=data.wallpaper}
