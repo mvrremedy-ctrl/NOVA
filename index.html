@@ -159,30 +159,40 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
 .quick-add-option span{display:block;font-size:22px;margin-bottom:6px}
 @media(max-width:390px){.nav{left:7px;right:7px}.nav button{font-size:9px}.nav button span{font-size:17px}.floating-add{right:14px;bottom:84px}}
 
-/* NOVA animated wallpaper backgrounds */
-#animatedWallpaper .network-art{position:absolute;width:125%;height:125%;left:-12%;top:-12%;opacity:0}
-#animatedWallpaper.network{opacity:1;background:radial-gradient(ellipse at 50% 48%,#073c4a 0%,#031b29 48%,#050a15 100%)}
-#animatedWallpaper.network .network-art{opacity:1;animation:networkFloat 22s ease-in-out infinite alternate}
-#animatedWallpaper.network .network-lines{animation:networkPulse 5s ease-in-out infinite alternate}
-#animatedWallpaper.network .network-nodes{animation:networkPulse 3.5s ease-in-out infinite alternate}
-@keyframes networkFloat{from{transform:translate3d(-1.5%,1%,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
-@keyframes networkPulse{from{opacity:.55}to{opacity:1}}
-
-#animatedWallpaper{position:fixed;inset:-12%;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;overflow:hidden}
-#animatedWallpaper:before,#animatedWallpaper:after{content:"";position:absolute;inset:-20%;border-radius:50%;filter:blur(48px);opacity:.7;will-change:transform}
-#animatedWallpaper.aurora{opacity:1;background:radial-gradient(ellipse at 20% 35%,#7838c966,transparent 42%),radial-gradient(ellipse at 75% 25%,#2463a955,transparent 38%),radial-gradient(ellipse at 55% 85%,#b03c9b44,transparent 42%);animation:wallDrift 18s ease-in-out infinite alternate}
-#animatedWallpaper.aurora:before{background:linear-gradient(115deg,transparent 20%,#8e48df44 38%,#38a6c944 52%,transparent 70%);transform:rotate(-15deg);animation:wallFlow 14s ease-in-out infinite alternate}
-#animatedWallpaper.galaxy{opacity:1;background:radial-gradient(circle at 50% 45%,#6428a866,transparent 38%),radial-gradient(circle at 20% 70%,#244f9b55,transparent 35%),#090711}
-#animatedWallpaper.galaxy:before{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 35px,#a77bff18 37px 39px,transparent 41px 68px);animation:wallSpin 70s linear infinite}
-#animatedWallpaper.ocean{opacity:1;background:linear-gradient(155deg,#071b32,#10102b 55%,#1a1235)}
-#animatedWallpaper.ocean:before{background:radial-gradient(ellipse at 30% 70%,#168cb966,transparent 45%),radial-gradient(ellipse at 75% 30%,#3156b766,transparent 42%);animation:wallDrift 16s ease-in-out infinite alternate}
-#animatedWallpaper.sunset{opacity:1;background:linear-gradient(160deg,#170d2b,#43204f 48%,#a34b6244)}
-#animatedWallpaper.sunset:before{background:radial-gradient(ellipse at 50% 85%,#ff9b5c66,transparent 42%),radial-gradient(ellipse at 15% 25%,#a54ce066,transparent 42%);animation:wallDrift 20s ease-in-out infinite alternate}
-#animatedWallpaper.stars{opacity:1;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 20%,#fff9,transparent),radial-gradient(2px 2px at 45% 75%,#c8aaffaa,transparent),radial-gradient(1px 1px at 85% 65%,#fff9,transparent),radial-gradient(1px 1px at 12% 85%,#fff9,transparent);background-size:190px 170px;background-color:#090711;animation:starDrift 28s linear infinite}
-@keyframes wallDrift{from{transform:translate3d(-3%,1%,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.12)}}
-@keyframes wallFlow{from{transform:translateX(-8%) rotate(-15deg)}to{transform:translateX(8%) rotate(-5deg)}}
-@keyframes wallSpin{to{transform:rotate(360deg)}}
-@keyframes starDrift{to{background-position:190px 170px}}
+/* NOVA animated wallpaper backgrounds — vivid premium edition */
+#animatedWallpaper{position:fixed;inset:-12%;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s ease;overflow:hidden;isolation:isolate}
+#animatedWallpaper:before,#animatedWallpaper:after{content:"";position:absolute;inset:-22%;border-radius:50%;filter:blur(42px);opacity:.88;will-change:transform}
+#animatedWallpaper:after{mix-blend-mode:screen;filter:blur(26px);opacity:.65}
+#animatedWallpaper.aurora{opacity:1;background:radial-gradient(ellipse at 18% 24%,#9b45ffb8,transparent 43%),radial-gradient(ellipse at 78% 35%,#16d9e9a8,transparent 42%),radial-gradient(ellipse at 52% 88%,#ed42c58c,transparent 48%),#080b20}
+#animatedWallpaper.aurora:before{background:linear-gradient(112deg,transparent 8%,#a33cff55 25%,#3df4e899 39%,#6a5bff88 52%,#f04dbb66 65%,transparent 82%);animation:auroraRibbon 9s ease-in-out infinite alternate}
+#animatedWallpaper.aurora:after{background:repeating-linear-gradient(105deg,transparent 0 70px,#8dfff522 78px 83px,transparent 92px 145px);animation:auroraRibbon 13s ease-in-out infinite alternate-reverse}
+#animatedWallpaper.galaxy{opacity:1;background:radial-gradient(ellipse at 50% 48%,#a52cff88,transparent 24%),radial-gradient(ellipse at 24% 72%,#176bff99,transparent 42%),radial-gradient(ellipse at 80% 20%,#e13cba77,transparent 36%),#050817}
+#animatedWallpaper.galaxy:before{background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 28px,#b78cff44 31px 34px,transparent 38px 62px);animation:galaxySpin 42s linear infinite}
+#animatedWallpaper.galaxy:after{background:conic-gradient(from 20deg at 50% 50%,transparent,#8b4dff55,transparent,#19d5ff44,transparent,#f14bc955,transparent);animation:galaxySpin 24s linear infinite reverse}
+#animatedWallpaper.stars{opacity:1;background-color:#030817;background-image:radial-gradient(3px 3px at 15% 20%,#fff 55%,transparent 100%),radial-gradient(2px 2px at 78% 13%,#9ceeff 55%,transparent 100%),radial-gradient(3px 3px at 42% 72%,#e2b8ff 55%,transparent 100%),radial-gradient(2px 2px at 88% 83%,#fff 55%,transparent 100%),radial-gradient(2px 2px at 25% 90%,#8ceaff 55%,transparent 100%);background-size:170px 190px,230px 210px,190px 230px,250px 180px,210px 200px;animation:starDrift 18s linear infinite}
+#animatedWallpaper.stars:before{background:radial-gradient(ellipse at 50% 50%,#3158b955,transparent 58%);animation:starPulse 5s ease-in-out infinite alternate}
+#animatedWallpaper.stars:after{background:linear-gradient(125deg,transparent 43%,#a8eaff33 49%,#fff8 50%,transparent 52%);animation:shootingStar 7s ease-in-out infinite}
+#animatedWallpaper.ocean{opacity:1;background:radial-gradient(ellipse at 50% 100%,#00b9c999,transparent 48%),radial-gradient(ellipse at 12% 20%,#0874cbaa,transparent 45%),linear-gradient(155deg,#03172e,#062d49 52%,#07122f)}
+#animatedWallpaper.ocean:before{background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 28px,#35e9ff44 32px 35px,transparent 40px 66px);animation:oceanWaves 12s ease-in-out infinite alternate}
+#animatedWallpaper.ocean:after{background:linear-gradient(165deg,transparent 35%,#42e9ff33 48%,#c1ffff66 50%,transparent 54%);animation:waterShimmer 7s ease-in-out infinite alternate}
+#animatedWallpaper.sunset{opacity:1;background:radial-gradient(ellipse at 50% 72%,#ffcf65cc,transparent 18%),radial-gradient(ellipse at 50% 80%,#ff653f99,transparent 42%),linear-gradient(180deg,#171044 0%,#662c79 42%,#e45a66 72%,#ff9b50 100%)}
+#animatedWallpaper.sunset:before{background:repeating-linear-gradient(175deg,transparent 0 44px,#ffcf8b33 48px 52px,transparent 56px 83px);animation:sunsetFlow 11s ease-in-out infinite alternate}
+#animatedWallpaper.sunset:after{background:radial-gradient(ellipse at 50% 76%,#fff2bd66,transparent 25%);animation:sunsetPulse 5s ease-in-out infinite alternate}
+#animatedWallpaper.network{opacity:1;background:radial-gradient(ellipse at 50% 48%,#087e91 0%,#052b42 52%,#020817 100%)}
+#animatedWallpaper.network .network-art{opacity:1;animation:networkFloat 12s ease-in-out infinite alternate}
+#animatedWallpaper.network .network-lines{animation:networkPulse 2.8s ease-in-out infinite alternate}
+#animatedWallpaper.network .network-nodes{animation:networkPulse 1.8s ease-in-out infinite alternate}
+@keyframes auroraRibbon{from{transform:translate3d(-8%,3%,0) rotate(-9deg) scale(1)}to{transform:translate3d(8%,-4%,0) rotate(9deg) scale(1.18)}}
+@keyframes galaxySpin{to{transform:rotate(360deg) scale(1.12)}}
+@keyframes starDrift{to{background-position:170px 190px,230px 210px,190px 230px,250px 180px,210px 200px}}
+@keyframes starPulse{from{opacity:.35;transform:scale(.92)}to{opacity:.95;transform:scale(1.12)}}
+@keyframes shootingStar{0%,68%,100%{transform:translate(-35%,-25%);opacity:0}75%{opacity:1}90%{transform:translate(35%,25%);opacity:0}}
+@keyframes oceanWaves{from{transform:translateY(3%) scale(1);opacity:.55}to{transform:translateY(-4%) scale(1.15);opacity:1}}
+@keyframes waterShimmer{from{transform:translateX(-12%) skewY(-5deg)}to{transform:translateX(12%) skewY(5deg)}}
+@keyframes sunsetFlow{from{transform:translateY(-4%) scale(1)}to{transform:translateY(5%) scale(1.12)}}
+@keyframes sunsetPulse{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.2)}}
+@keyframes networkFloat{from{transform:translate3d(-3%,2%,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.1)}}
+@keyframes networkPulse{from{opacity:.7}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#animatedWallpaper,#animatedWallpaper:before,#animatedWallpaper:after{animation:none!important;transition:none!important}}
 </style>
 </head>
