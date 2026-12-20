@@ -456,7 +456,7 @@ async function testReminderNotification(){
 }
 async function checkDueReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=Date.now();data.remindersFired=Array.isArray(data.remindersFired)?data.remindersFired:[];let changed=false;let registration=null;try{registration=await navigator.serviceWorker.ready}catch(e){console.warn("NOVA service worker unavailable:",e)}for(const x of items){if(!x.reminderAt||x.done||!["task","event","schedule"].includes(x.type)||data.remindersFired.includes(x.id))continue;const due=new Date(x.reminderAt).getTime();if(Number.isFinite(due)&&due<=now){try{if(registration&&registration.showNotification){await registration.showNotification("NOVA reminder",{body:x.title,tag:"nova-"+x.id,icon:"./icons/icon-192.png",badge:"./icons/icon-192.png"})}else{new Notification("NOVA reminder",{body:x.title,tag:"nova-"+x.id})}data.remindersFired.push(x.id);changed=true}catch(e){console.warn("NOVA reminder:",e)}}}if(changed)localStorage.setItem(EXTRA,JSON.stringify(data))}
 function exportData(){
- const backup={app:"NOVA",version:"4.0",exportedAt:new Date().toISOString(),items,extra:data};
+ const backup={app:"NOVA",version:"5.0",exportedAt:new Date().toISOString(),items,extra:data};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="NOVA-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
