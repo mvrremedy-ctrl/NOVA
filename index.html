@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/icon-192.png">
-<title>NOVA 4.0 — Your Everyday Space</title>
+<title>NOVA 6.0 — Your Everyday Space</title>
 <style>
 :root{
  --bg:#090711;--panel:#131020;--panel2:#1a1629;--text:#f6f2ff;--muted:#a69bbd;
@@ -116,12 +116,47 @@ input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px
 @media(min-width:700px){.app{padding-top:25px}.nav{bottom:16px}.modal{align-items:center}}
 @media(max-width:390px){.app{padding-left:13px;padding-right:13px}.welcome-head h1{font-size:25px}.summary-stats .stat{font-size:24px}}
 
+/* NOVA 6.0 premium interaction layer */
+:root{--accent:#a56bff;--accent2:#6734d7}
+body{background:radial-gradient(ellipse at 15% -10%,#6931a833,transparent 38%),radial-gradient(ellipse at 100% 25%,#3d2b8050,transparent 34%),#090711}
+.app{max-width:620px;padding-top:18px}
+.brand{gap:12px;font-size:21px;letter-spacing:2px}
+.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#c17aff,#6525d9 72%);box-shadow:0 8px 30px #8d42e955,inset 0 1px 0 #ffffff66}
+.card{overflow:hidden;background:linear-gradient(145deg,#1b1729ee,#11101bf5);border-color:#ffffff12;box-shadow:0 12px 34px #0003,inset 0 1px 0 #ffffff06;transition:transform .2s ease,border-color .2s ease}
+.card:active{transform:scale(.99)}
+.hero,.focus-summary{border-color:#a76bff35;box-shadow:0 15px 38px #5c2a9b24,inset 0 1px 0 #ffffff10}
+.btn,.iconbtn{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.btn:active,.iconbtn:active,.nav button:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(120deg,#6930d4,#a94cff);box-shadow:0 8px 24px #8a36e944,inset 0 1px 0 #ffffff30}
+input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3px #a56bff20}
+.eyebrow{color:#c5a4f5;letter-spacing:1.8px}
+.home-search{background:#1a1728;border-color:#ffffff12;box-shadow:inset 0 1px 0 #ffffff08}
+.summary-stats .stat{letter-spacing:-1px}
+.nav{left:10px;right:10px;bottom:10px;width:auto;max-width:620px;margin:auto;border-radius:22px;background:#14111ff0;border:1px solid #ffffff18;padding:7px 5px;box-shadow:0 14px 45px #000b}
+.navinner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.nav button{min-width:0;padding:8px 0 7px;font-size:10px;letter-spacing:-.15px;white-space:nowrap}
+.nav button span{font-size:18px;margin-bottom:4px}
+.nav button.active{background:linear-gradient(145deg,#392451,#241a35);color:#d7b1ff;box-shadow:inset 0 1px 0 #ffffff12}
+.floating-add{right:17px;bottom:88px;width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#bd69ff,#7427df);box-shadow:0 9px 28px #8d32ef77,inset 0 1px 0 #ffffff55;transition:transform .18s ease}
+.floating-add:active{transform:scale(.92) rotate(8deg)}
+.page.active{animation:novaPageIn .24s ease both}
+@keyframes novaPageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.item{box-shadow:inset 0 1px 0 #ffffff05}
+.pill{background:#392653;color:#e0c8ff}
+.day.today{box-shadow:0 0 0 2px #a56bff35}
+.modal{backdrop-filter:blur(9px)}
+.modalbox{box-shadow:0 20px 70px #000b;border-color:#ffffff1a}
+.quick-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.quick-add-option{min-height:76px;text-align:left;padding:13px;border:1px solid #ffffff12;border-radius:17px;background:linear-gradient(145deg,#211a32,#151220);color:var(--text);font-weight:750}
+.quick-add-option span{display:block;font-size:22px;margin-bottom:6px}
+@media(max-width:390px){.nav{left:7px;right:7px}.nav button{font-size:9px}.nav button span{font-size:17px}.floating-add{right:14px;bottom:84px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">4.0</span></div></div>
+ <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">6.0</span></div></div>
  <div class="actions"><button class="iconbtn" id="installBtn" style="display:none" onclick="installNOVA()">＋ Install</button><button class="iconbtn" onclick="showPage('settings')" aria-label="Settings">⚙</button></div>
 </header>
 
@@ -250,19 +285,34 @@ input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px
   <h2>Storage</h2><div class="small muted" id="storageInfo">Your information is saved on this device in this browser.</div><hr>
   <button class="btn danger" onclick="clearAllData()">Delete all NOVA data</button>
  </div>
- <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 4.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
+ <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 6.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
 </section>
-<footer>NOVA 4.0 · Your day, organized.</footer>
+<footer>NOVA 6.0 · Your day, organized.</footer>
 </div>
 
-<nav class="nav"><div class="navinner">
-  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Today</button>
+<nav class="nav" aria-label="Main navigation"><div class="navinner">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
   <button data-page="calendar" onclick="showPage('calendar')"><span>▦</span>Calendar</button>
+  <button data-page="schedule" onclick="showPage('schedule')"><span>◷</span>Plan</button>
   <button data-page="notes" onclick="showPage('notes')"><span>▤</span>Notes</button>
-  <button data-page="more" onclick="showPage('more')"><span>♙</span>Profile</button>
+  <button data-page="tasks" onclick="showPage('tasks')"><span>✓</span>Tasks</button>
+  <button data-page="more" onclick="showPage('more')"><span>⌘</span>More</button>
  </div></nav>
- <button class="floating-add" onclick="openEditor('task')" aria-label="Add task">＋</button>
+ <button class="floating-add" onclick="openQuickAdd()" aria-label="Quick add">＋</button>
 
+<div class="modal" id="quickAddModal" onclick="if(event.target===this)closeQuickAdd()">
+ <div class="modalbox">
+  <div class="modalhead"><div><div class="eyebrow">QUICK CREATE</div><h2 style="margin:4px 0 0">What would you like to add?</h2></div><button class="iconbtn" onclick="closeQuickAdd()">✕</button></div>
+  <div class="quick-add-grid">
+   <button class="quick-add-option" onclick="quickAddType('task')"><span>✓</span>Task</button>
+   <button class="quick-add-option" onclick="quickAddType('event')"><span>▦</span>Event</button>
+   <button class="quick-add-option" onclick="quickAddType('note')"><span>▤</span>Note</button>
+   <button class="quick-add-option" onclick="quickAddType('schedule')"><span>◷</span>Time block</button>
+   <button class="quick-add-option" onclick="quickAddType('habit')"><span>✦</span>Habit</button>
+   <button class="quick-add-option" onclick="quickAddType('goal')"><span>◎</span>Goal</button>
+  </div>
+ </div>
+</div>
 <div class="modal" id="editorModal" onclick="if(event.target===this)closeEditor()">
  <div class="modalbox">
   <div class="modalhead"><h2 id="modalTitle">New item</h2><button class="iconbtn" onclick="closeEditor()">✕</button></div>
@@ -306,12 +356,16 @@ function today(){return isoDate(new Date())}
 function uid(){return "n"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showPage(page){
+ closeQuickAdd();
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="calendar")renderCalendar();if(page==="schedule")renderSchedule();
  if(page==="notes")renderNotes();if(page==="tasks")renderTasks();if(page==="habits")renderHabits();if(page==="finance")renderFinance();if(page==="search")renderGlobalSearch();
  window.scrollTo(0,0);
 }
+function openQuickAdd(){$('quickAddModal').classList.add('show')}
+function closeQuickAdd(){$('quickAddModal').classList.remove('show')}
+function quickAddType(type){closeQuickAdd();openEditor(type)}
 function openEditor(type,id=null){
  const item=id?items.find(x=>x.id===id):null;
  $("editorForm").reset();$("editId").value=item?.id||"";$("editType").value=type;
