@@ -151,9 +151,28 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
 .quick-add-option{min-height:76px;text-align:left;padding:13px;border:1px solid #ffffff12;border-radius:17px;background:linear-gradient(145deg,#211a32,#151220);color:var(--text);font-weight:750}
 .quick-add-option span{display:block;font-size:22px;margin-bottom:6px}
 @media(max-width:390px){.nav{left:7px;right:7px}.nav button{font-size:9px}.nav button span{font-size:17px}.floating-add{right:14px;bottom:84px}}
+
+/* NOVA animated wallpaper backgrounds */
+#animatedWallpaper{position:fixed;inset:-12%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease;overflow:hidden}
+#animatedWallpaper:before,#animatedWallpaper:after{content:"";position:absolute;inset:-20%;border-radius:50%;filter:blur(48px);opacity:.7;will-change:transform}
+#animatedWallpaper.aurora{opacity:1;background:radial-gradient(ellipse at 20% 35%,#7838c966,transparent 42%),radial-gradient(ellipse at 75% 25%,#2463a955,transparent 38%),radial-gradient(ellipse at 55% 85%,#b03c9b44,transparent 42%);animation:wallDrift 18s ease-in-out infinite alternate}
+#animatedWallpaper.aurora:before{background:linear-gradient(115deg,transparent 20%,#8e48df44 38%,#38a6c944 52%,transparent 70%);transform:rotate(-15deg);animation:wallFlow 14s ease-in-out infinite alternate}
+#animatedWallpaper.galaxy{opacity:1;background:radial-gradient(circle at 50% 45%,#6428a866,transparent 38%),radial-gradient(circle at 20% 70%,#244f9b55,transparent 35%),#090711}
+#animatedWallpaper.galaxy:before{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 35px,#a77bff18 37px 39px,transparent 41px 68px);animation:wallSpin 70s linear infinite}
+#animatedWallpaper.ocean{opacity:1;background:linear-gradient(155deg,#071b32,#10102b 55%,#1a1235)}
+#animatedWallpaper.ocean:before{background:radial-gradient(ellipse at 30% 70%,#168cb966,transparent 45%),radial-gradient(ellipse at 75% 30%,#3156b766,transparent 42%);animation:wallDrift 16s ease-in-out infinite alternate}
+#animatedWallpaper.sunset{opacity:1;background:linear-gradient(160deg,#170d2b,#43204f 48%,#a34b6244)}
+#animatedWallpaper.sunset:before{background:radial-gradient(ellipse at 50% 85%,#ff9b5c66,transparent 42%),radial-gradient(ellipse at 15% 25%,#a54ce066,transparent 42%);animation:wallDrift 20s ease-in-out infinite alternate}
+#animatedWallpaper.stars{opacity:1;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 20%,#fff9,transparent),radial-gradient(2px 2px at 45% 75%,#c8aaffaa,transparent),radial-gradient(1px 1px at 85% 65%,#fff9,transparent),radial-gradient(1px 1px at 12% 85%,#fff9,transparent);background-size:190px 170px;background-color:#090711;animation:starDrift 28s linear infinite}
+@keyframes wallDrift{from{transform:translate3d(-3%,1%,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.12)}}
+@keyframes wallFlow{from{transform:translateX(-8%) rotate(-15deg)}to{transform:translateX(8%) rotate(-5deg)}}
+@keyframes wallSpin{to{transform:rotate(360deg)}}
+@keyframes starDrift{to{background-position:190px 170px}}
+@media(prefers-reduced-motion:reduce){#animatedWallpaper,#animatedWallpaper:before,#animatedWallpaper:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="animatedWallpaper" aria-hidden="true"></div>
 <div class="app">
 <header>
  <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">6.0</span></div></div>
@@ -269,8 +288,10 @@ input:focus,textarea:focus,select:focus{border-color:#a56bff;box-shadow:0 0 0 3p
    <button class="swatch" style="background:#ffad55" onclick="setAccent('#ffad55','#b65a1c')"></button>
   </div>
   <label>Background color</label><input type="color" id="bgColor" value="#090711" onchange="setBackground(this.value)">
-  <label>Wallpaper image URL (optional)</label><input id="wallpaperUrl" placeholder="Paste an image URL"><button class="btn" style="margin-top:8px" onclick="setWallpaper()">Apply wallpaper</button>
-  <button class="btn ghost" style="margin-top:8px" onclick="clearWallpaper()">Remove wallpaper</button>
+  <label>Animated background</label><div class="fieldgrid"><button class="btn" onclick="setAnimatedWallpaper('off')">Off</button><button class="btn" onclick="setAnimatedWallpaper('aurora')">✨ Purple aurora</button><button class="btn" onclick="setAnimatedWallpaper('galaxy')">🌌 Galaxy</button><button class="btn" onclick="setAnimatedWallpaper('stars')">⭐ Starfield</button><button class="btn" onclick="setAnimatedWallpaper('ocean')">🌊 Deep ocean</button><button class="btn" onclick="setAnimatedWallpaper('sunset')">🌅 Sunset glow</button></div><div class="small muted" id="wallpaperStatus" style="margin-top:9px">Choose a moving background. Your choice is saved on this device.</div>
+  <label>Still wallpaper image URL (optional)</label><input id="wallpaperUrl" placeholder="Paste an image URL"><button class="btn" style="margin-top:8px" onclick="setWallpaper()">Apply image</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="clearWallpaper()">Remove image</button>
+  <p class="small muted">These animated backgrounds run inside NOVA. A moving Android home-screen wallpaper needs a separate native Android live-wallpaper APK; it cannot be installed as a live wallpaper from this web app alone.</p>
  </div>
  <div class="card">
   <h2>Reminders</h2><p class="small muted">Allow notifications, then add a reminder date and time to a task, event, or schedule block. In this first stage, reminders are checked while NOVA is running. Background and closed-app delivery will be added through the Android and push versions.</p>
@@ -487,10 +508,12 @@ function updateClock(){
 }
 function setAccent(a,b){document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent2",b);data.accent=[a,b];saveTheme()}
 function setBackground(c){document.documentElement.style.setProperty("--bg",c);data.bg=c;saveTheme()}
+function setAnimatedWallpaper(mode){const allowed=["off","aurora","galaxy","stars","ocean","sunset"];if(!allowed.includes(mode))mode="off";const layer=$("animatedWallpaper");if(layer)layer.className=mode==="off"?"":mode;data.animatedWallpaper=mode;saveTheme();const labels={off:"Animated background off.",aurora:"Purple aurora enabled.",galaxy:"Galaxy background enabled.",stars:"Starfield background enabled.",ocean:"Deep ocean background enabled.",sunset:"Sunset glow background enabled."};if($("wallpaperStatus"))$("wallpaperStatus").textContent=labels[mode]}
 function setWallpaper(){const u=$("wallpaperUrl").value.trim();if(!u)return;try{new URL(u);document.documentElement.style.setProperty("--wallpaper",`url("${u.replace(/["']/g,"")}")`);data.wallpaper=u;saveTheme()}catch(e){alert("Please enter a valid image URL.")}}
 function clearWallpaper(){document.documentElement.style.setProperty("--wallpaper","none");data.wallpaper="";$("wallpaperUrl").value="";saveTheme()}
 function saveTheme(){localStorage.setItem(EXTRA,JSON.stringify(data))}
 function applyTheme(){
+ setAnimatedWallpaper(data.animatedWallpaper||"off");
  if(data.accent){document.documentElement.style.setProperty("--accent",data.accent[0]);document.documentElement.style.setProperty("--accent2",data.accent[1])}
  if(data.bg){document.documentElement.style.setProperty("--bg",data.bg);$("bgColor").value=data.bg}
  if(data.wallpaper){document.documentElement.style.setProperty("--wallpaper",`url("${data.wallpaper}")`);$("wallpaperUrl").value=data.wallpaper}
