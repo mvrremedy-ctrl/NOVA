@@ -1,4 +1,4 @@
-const CACHE_NAME = "nova-shell-v5";
+const CACHE_NAME = "nova-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
