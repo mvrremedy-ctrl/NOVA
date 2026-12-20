@@ -107,10 +107,10 @@ input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px
 .section-heading h2{margin:0}.text-action{border:0;background:transparent;color:#b77aff;font-size:12px;font-weight:700}
 #todayAgenda,#homeTaskList{margin-bottom:15px}
 .nav{background:#100e19dd;border:1px solid #ffffff12;border-radius:28px;left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(520px,calc(100% - 28px));padding:7px 9px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(22px)}
-.navinner{width:100%;grid-template-columns:repeat(3,1fr)}
+.nav{left:14px;right:82px;transform:none;width:auto}.navinner{width:100%;grid-template-columns:repeat(4,1fr)}
 .nav button{border-radius:20px;padding:7px 2px;font-size:10px}.nav button span{font-size:19px}
 .nav button.active{background:#322047;color:#c88cff}
-.floating-add{position:fixed;z-index:8;bottom:27px;left:50%;transform:translateX(-50%);width:54px;height:54px;border:0;border-radius:18px;background:linear-gradient(135deg,#6f22d6,#b12df2);color:white;font-size:30px;box-shadow:0 8px 28px #922ce977}
+.floating-add{position:fixed;z-index:8;bottom:27px;left:auto;right:16px;transform:none;width:54px;height:54px;border:0;border-radius:18px;background:linear-gradient(135deg,#6f22d6,#b12df2);color:white;font-size:30px;box-shadow:0 8px 28px #922ce977}
 .grid{gap:10px}.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .day{border-radius:12px;min-height:47px}.modalbox{border-radius:24px 24px 18px 18px;background:#171421}
 @media(min-width:700px){.app{padding-top:25px}.nav{bottom:16px}.modal{align-items:center}}
@@ -130,7 +130,7 @@ input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px
   <div><div class="eyebrow" id="todayLabel">YOUR DAY</div><h1 id="greeting">Good morning.</h1><div class="muted small" id="liveClock">--:--</div></div>
   <button class="iconbtn notification-shortcut" onclick="showPage('settings')" aria-label="Notifications">♧</button>
  </div>
- <div class="home-search"><span>⌕</span><input id="globalSearchInput" placeholder="Search events, tasks and notes" oninput="showPage('search');$('globalSearchInput').value=this.value;renderGlobalSearch()"></div>
+ <div class="home-search"><span>⌕</span><input id="homeSearchInput" placeholder="Search events, tasks and notes" oninput="showPage('search');$('globalSearchInput').value=this.value;renderGlobalSearch()"></div>
  <div class="card focus-summary">
   <div class="eyebrow">YOUR DAY AT A GLANCE</div><h2>Make space for what matters.</h2>
   <p class="small muted">A little progress today adds up.</p>
