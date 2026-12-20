@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/icon-192.png">
-<title>NOVA 4.0 — Life Hub</title>
+<title>NOVA 5.0 — Life Hub</title>
 <style>
 :root{
  --bg:#090711;--panel:#131020;--panel2:#1a1629;--text:#f6f2ff;--muted:#a69bbd;
@@ -165,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <div class="card"><h2>Habits & Goals</h2><p class="small muted">Build routines and track your progress.</p><button class="btn primary" onclick="showPage('habits')">Open habits →</button></div>
   <div class="card"><h2>Focus Center</h2><p class="small muted">Pomodoro timer and stopwatch.</p><button class="btn primary" onclick="showPage('focus')">Open focus →</button></div>
   <div class="card"><h2>Weather</h2><p class="small muted">Current conditions and a 5-day forecast.</p><button class="btn primary" onclick="showPage('weather')">Open weather →</button></div>
-  <div class="card"><h2>Settings</h2><p class="small muted">Themes, reminders, backup and storage.</p><button class="btn primary" onclick="showPage('settings')">Open settings →</button></div>
+  <div class="card"><h2>Finance tracker</h2><p class="small muted">Record income and expenses.</p><button class="btn primary" onclick="showPage('finance')">Open finance →</button></div><div class="card"><h2>Search everything</h2><p class="small muted">Find saved information quickly.</p><button class="btn primary" onclick="showPage('search')">Open search →</button></div><div class="card"><h2>NOVA Assistant</h2><p class="small muted">Planning prompts and AI connection setup.</p><button class="btn primary" onclick="showPage('assistant')">Open assistant →</button></div><div class="card"><h2>Settings</h2><p class="small muted">Themes, reminders, backup and storage.</p><button class="btn primary" onclick="showPage('settings')">Open settings →</button></div>
  </div>
 </section>
 
@@ -187,6 +187,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
  </div>
 </section>
 
+<section id="finance" class="page"><h1>Finance</h1><div class="muted small">Track your money on this device</div><div class="grid stats" style="margin-top:14px"><div class="card"><div class="statlabel">Income this month</div><div class="stat" id="financeIncome">$0.00</div></div><div class="card"><div class="statlabel">Expenses this month</div><div class="stat" id="financeExpense">$0.00</div></div><div class="card"><div class="statlabel">Monthly balance</div><div class="stat" id="financeBalance">$0.00</div></div></div><div class="card"><h2>Add a transaction</h2><div class="fieldgrid"><div><label>Type</label><select id="financeType"><option value="expense">Expense</option><option value="income">Income</option></select></div><div><label>Amount (USD)</label><input id="financeAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div><label>Category</label><input id="financeCategory" maxlength="50" placeholder="Food, transport, salary..."><label>Note (optional)</label><input id="financeNote" maxlength="120"><label>Date</label><input id="financeDate" type="date"><div class="actions" style="margin-top:12px"><button class="btn primary" onclick="saveTransaction()">Save entry</button><button class="btn" onclick="clearFinanceForm()">Clear</button></div><div class="small muted" id="financeStatus" style="margin-top:8px">Stored locally. No bank account is connected.</div></div><div class="card"><div class="row"><h2>Transaction history</h2><select id="financeFilter" style="width:auto" onchange="renderFinance()"><option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option></select></div><div id="financeList" class="list"></div></div></section>
+<section id="search" class="page"><h1>Search everything</h1><div class="muted small">Find notes, tasks, events, habits and finance entries</div><input id="globalSearchInput" placeholder="Search NOVA..." oninput="renderGlobalSearch()" style="margin:14px 0"><div id="globalSearchResults" class="list"><div class="empty">Start typing to search your NOVA data.</div></div></section>
+<section id="assistant" class="page"><h1>NOVA Assistant</h1><div class="muted small">Planning workspace</div><div class="card" style="margin-top:14px"><h2>AI connection</h2><p class="muted small">A real AI assistant needs a secure server-side AI connection. NOVA does not contain an API key. This area is ready for a future secure connection; do not place a private key in this page.</p><span class="pill">AI connection not configured</span></div><div class="card"><h2>Ready-to-use prompts</h2><p class="small muted">Copy a prompt and use it with your preferred AI assistant. NOVA does not automatically share your notes.</p><div class="list"><div class="item"><b>Study planner</b><p class="small muted">Create a realistic weekly study plan with breaks and revision.</p><button class="btn" onclick="copyAssistantPrompt('Create a realistic weekly study plan with short sessions, breaks, revision and daily goals. Ask me for my subjects and available hours first.')">Copy prompt</button></div><div class="item"><b>Task breakdown</b><p class="small muted">Turn a large goal into small steps with priorities.</p><button class="btn" onclick="copyAssistantPrompt('Help me break a large goal into small actionable steps. Organize them by priority and suggest realistic deadlines.')">Copy prompt</button></div><div class="item"><b>Daily review</b><p class="small muted">Review progress and plan tomorrow.</p><button class="btn" onclick="copyAssistantPrompt('Help me review my day: what went well, what needs improvement, and three realistic priorities for tomorrow.')">Copy prompt</button></div></div></div></section>
 <section id="settings" class="page">
  <h1>Settings</h1><div class="muted small">Make NOVA feel like yours</div>
  <div class="card" style="margin-top:14px">
@@ -214,9 +217,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <h2>Storage</h2><div class="small muted" id="storageInfo">Your information is saved on this device in this browser.</div><hr>
   <button class="btn danger" onclick="clearAllData()">Delete all NOVA data</button>
  </div>
- <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 4.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
+ <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 5.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
 </section>
-<footer>NOVA 4.0 · Your day, organized.</footer>
+<footer>NOVA 5.0 · Your day, organized.</footer>
 </div>
 
 <nav class="nav"><div class="navinner">
@@ -274,7 +277,7 @@ function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="calendar")renderCalendar();if(page==="schedule")renderSchedule();
- if(page==="notes")renderNotes();if(page==="tasks")renderTasks();if(page==="habits")renderHabits();
+ if(page==="notes")renderNotes();if(page==="tasks")renderTasks();if(page==="habits")renderHabits();if(page==="finance")renderFinance();if(page==="search")renderGlobalSearch();
  window.scrollTo(0,0);
 }
 function openEditor(type,id=null){
@@ -384,7 +387,13 @@ function renderHabits(){
  $("habitsList").innerHTML=habits.length?habits.map(x=>`<div class="item"><div class="row"><div><div class="itemtitle">${safe(x.title)}</div><div class="small muted">${(x.checks||[]).length} check-ins</div></div><div class="actions"><button class="btn ${((x.checks||[]).includes(today()))?"primary":""}" onclick="toggleHabit('${x.id}')">${((x.checks||[]).includes(today()))?"Done ✓":"Check in"}</button><button class="iconbtn" onclick="openEditor('habit','${x.id}')">✎</button><button class="iconbtn" onclick="deleteItem('${x.id}')">×</button></div></div></div>`).join(""):'<div class="empty">Add a habit you want to build.</div>';
  $("goalsList").innerHTML=goals.length?goals.map(x=>cardHTML(x,`<button class="iconbtn" onclick="openEditor('goal','${x.id}')">✎</button><button class="iconbtn" onclick="deleteItem('${x.id}')">×</button>`)+`<div class="small muted">Target: ${x.target||"Not set"}</div>`).join(""):'<div class="empty">Add a goal and write down why it matters.</div>';
 }
-function renderAll(){renderHome();renderNotes();renderTasks();renderCalendar();renderSchedule();renderHabits();$("storageInfo").textContent=`${items.length} saved items · Stored locally in this browser.`}
+function renderFinance(){const tx=Array.isArray(data.transactions)?data.transactions:[];const now=new Date(),month=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");const current=tx.filter(t=>(t.date||"").startsWith(month));const income=current.filter(t=>t.type==="income").reduce((a,t)=>a+Number(t.amount||0),0);const expense=current.filter(t=>t.type==="expense").reduce((a,t)=>a+Number(t.amount||0),0);$("financeIncome").textContent="$"+income.toFixed(2);$("financeExpense").textContent="$"+expense.toFixed(2);$("financeBalance").textContent="$"+(income-expense).toFixed(2);const filter=$("financeFilter")?.value||"all";const shown=tx.filter(t=>filter==="all"||t.type===filter).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));$("financeList").innerHTML=shown.length?shown.map(t=>"<div class=\"item\"><div class=\"row\"><div><b>"+safe(t.category||"Uncategorized")+"</b><div class=\"small muted\">"+safe(t.date||"")+(t.note?" · "+safe(t.note):"")+"</div></div><div class=\"actions\"><b style=\"color:"+(t.type==="income"?"var(--good)":"var(--danger)")+"\">"+(t.type==="income"?"+":"−")+"$"+Number(t.amount||0).toFixed(2)+"</b><button class=\"iconbtn\" onclick=\"deleteTransaction("+JSON.stringify(t.id)+")\">×</button></div></div></div>").join(""):"<div class=\"empty\">No transactions yet. Add your first entry above.</div>"}
+function clearFinanceForm(){$("financeType").value="expense";$("financeAmount").value="";$("financeCategory").value="";$("financeNote").value="";$("financeDate").value=today()}
+function saveTransaction(){const amount=Number($("financeAmount").value),category=$("financeCategory").value.trim(),type=$("financeType").value,date=$("financeDate").value||today();if(!Number.isFinite(amount)||amount<=0){$("financeStatus").textContent="Enter an amount greater than zero.";return}if(!category){$("financeStatus").textContent="Please enter a category.";return}data.transactions=Array.isArray(data.transactions)?data.transactions:[];data.transactions.unshift({id:uid(),type,amount,category,note:$("financeNote").value.trim(),date,createdAt:Date.now()});saveAll();clearFinanceForm();$("financeStatus").textContent="Transaction saved on this device."}
+function deleteTransaction(id){if(!confirm("Delete this transaction?"))return;data.transactions=(data.transactions||[]).filter(t=>t.id!==id);saveAll()}
+function renderGlobalSearch(){const q=($("globalSearchInput")?.value||"").trim().toLowerCase(),host=$("globalSearchResults");if(!host)return;if(!q){host.innerHTML="<div class=\"empty\">Start typing to search your NOVA data.</div>";return}const found=items.filter(x=>[x.title,x.content,x.category,x.date].join(" ").toLowerCase().includes(q)).slice(0,40);const tx=(data.transactions||[]).filter(t=>[t.category,t.note,t.date,t.type].join(" ").toLowerCase().includes(q)).slice(0,20);const html=found.map(x=>"<div class=\"item\"><div class=\"row\"><b>"+safe(x.title)+"</b><span class=\"pill\">"+safe(x.type)+"</span></div><p class=\"small muted\">"+safe(x.content||x.date||x.category||"")+"</p></div>").join("")+tx.map(t=>"<div class=\"item\"><div class=\"row\"><b>"+safe(t.category)+"</b><span class=\"pill\">Finance · "+safe(t.type)+"</span></div><p class=\"small muted\">"+safe(t.date)+" · $"+Number(t.amount).toFixed(2)+" · "+safe(t.note||"")+"</p></div>").join("");host.innerHTML=html||"<div class=\"empty\">No matching results.</div>"}
+async function copyAssistantPrompt(prompt){try{await navigator.clipboard.writeText(prompt);alert("Prompt copied. Paste it into your AI assistant.")}catch(e){alert("Copy is unavailable. Please copy the prompt manually.")}}
+function renderAll(){renderHome();renderNotes();renderTasks();renderCalendar();renderSchedule();renderHabits();if($("financeList"))renderFinance();$("storageInfo").textContent=items.length+" saved items · "+((data.transactions||[]).length)+" finance entries · Stored locally in this browser."}
 function updateClock(){
  const d=new Date();$("liveClock").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  $("todayLabel").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase();
@@ -459,7 +468,7 @@ function importData(e){
 function clearAllData(){if(!confirm("This permanently deletes all notes, tasks, events, habits and settings from this browser. Continue?"))return;if(!confirm("Are you absolutely sure? Export a backup first if needed."))return;localStorage.removeItem(KEY);localStorage.removeItem(EXTRA);items=[];data={};location.reload()}
 function renderAllSafe(){renderAll()}
 $("scheduleDate").value=today();
-applyTheme();updateClock();setInterval(updateClock,1000);updateTimer();renderAll();
+$("financeDate").value=today();applyTheme();updateClock();setInterval(updateClock,1000);updateTimer();renderAll();
 setInterval(checkDueReminders,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueReminders()});
 if("Notification"in window&&Notification.permission==="granted")$("reminderStatus").textContent="Notifications allowed on this device.";
 
