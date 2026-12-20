@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/icon-192.png">
-<title>NOVA 5.0 — Life Hub</title>
+<title>NOVA 4.0 — Your Everyday Space</title>
 <style>
 :root{
  --bg:#090711;--panel:#131020;--panel2:#1a1629;--text:#f6f2ff;--muted:#a69bbd;
@@ -80,41 +80,74 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
 @media(min-width:700px){.grid.stats{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.app{padding-top:24px}}
 @media(max-width:390px){.app{padding-left:11px;padding-right:11px}.clock{font-size:29px}.fieldgrid{grid-template-columns:1fr}}
+
+/* NOVA 4.0 visual refresh */
+:root{--bg:#090711;--panel:#141221;--panel2:#1d1a2d;--text:#f7f5ff;--muted:#aaa5bc;--accent:#a45cff;--accent2:#6630d4;--line:#29243a;--radius:22px}
+body{background:radial-gradient(ellipse at 50% -15%,#4c176e55,transparent 48%),var(--bg);background-attachment:fixed}
+body:before{background:rgba(7,6,13,.24)}
+.app{max-width:560px;padding:20px 17px 112px}
+header{padding:7px 2px 22px}.brand{font-size:20px;letter-spacing:1.4px}
+.logo{border-radius:14px;box-shadow:0 0 28px #883bff55}
+h1{font-size:27px;letter-spacing:-.7px}h2{font-size:17px;letter-spacing:-.2px}
+.card{background:linear-gradient(145deg,#171523,#11101b);border:1px solid #ffffff0b;border-radius:22px;padding:17px;box-shadow:0 10px 30px #0002}
+.hero,.focus-summary{background:radial-gradient(circle at 100% 0,#8b32d844,transparent 55%),linear-gradient(135deg,#21132f,#14111f 72%)}
+.btn,.iconbtn{border-radius:14px}.btn.primary{background:linear-gradient(120deg,#722be2,#b044f6);box-shadow:0 7px 22px #8b35e933}
+.item{background:#171522;border-color:#ffffff0a;border-radius:17px;padding:14px}
+input,textarea,select{background:#100e19;border-color:#302943;border-radius:14px}
+.page{animation:novaFade .22s ease}@keyframes novaFade{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.welcome-head{display:flex;justify-content:space-between;align-items:center;padding:7px 2px 18px}
+.welcome-head h1{margin:5px 0 4px;font-size:28px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:#b8a9d2;font-weight:800}
+.notification-shortcut{width:44px;height:44px;border-radius:50%;font-size:19px;background:#1d1929}
+.home-search{display:flex;align-items:center;gap:10px;background:#211d30;border:1px solid #ffffff0a;border-radius:16px;padding:0 13px;margin-bottom:15px}
+.home-search span{font-size:24px;color:#aaa0c0}.home-search input{border:0;background:transparent;padding:14px 0;outline:none}
+.focus-summary{padding:20px;margin-bottom:14px}.focus-summary h2{font-size:20px;margin:9px 0 4px}
+.summary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #ffffff18;margin-top:17px;padding-top:14px}
+.summary-stats .stat{font-size:28px}.stat{font-weight:800}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 10px}
+.section-heading h2{margin:0}.text-action{border:0;background:transparent;color:#b77aff;font-size:12px;font-weight:700}
+#todayAgenda,#homeTaskList{margin-bottom:15px}
+.nav{background:#100e19dd;border:1px solid #ffffff12;border-radius:28px;left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(520px,calc(100% - 28px));padding:7px 9px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(22px)}
+.navinner{width:100%;grid-template-columns:repeat(3,1fr)}
+.nav button{border-radius:20px;padding:7px 2px;font-size:10px}.nav button span{font-size:19px}
+.nav button.active{background:#322047;color:#c88cff}
+.floating-add{position:fixed;z-index:8;bottom:27px;left:50%;transform:translateX(-50%);width:54px;height:54px;border:0;border-radius:18px;background:linear-gradient(135deg,#6f22d6,#b12df2);color:white;font-size:30px;box-shadow:0 8px 28px #922ce977}
+.grid{gap:10px}.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day{border-radius:12px;min-height:47px}.modalbox{border-radius:24px 24px 18px 18px;background:#171421}
+@media(min-width:700px){.app{padding-top:25px}.nav{bottom:16px}.modal{align-items:center}}
+@media(max-width:390px){.app{padding-left:13px;padding-right:13px}.welcome-head h1{font-size:25px}.summary-stats .stat{font-size:24px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">5.0</span></div></div>
+ <div class="brand"><div class="logo"><span>✦</span></div><div>NOVA <span class="small">4.0</span></div></div>
  <div class="actions"><button class="iconbtn" id="installBtn" style="display:none" onclick="installNOVA()">＋ Install</button><button class="iconbtn" onclick="showPage('settings')" aria-label="Settings">⚙</button></div>
 </header>
 
 <section id="home" class="page active">
- <div class="card hero">
-  <div class="small" id="todayLabel">YOUR DAY</div>
-  <div class="clock" id="liveClock">--:--:--</div>
-  <div id="greeting">Make today count.</div>
-  <div class="row wrap" style="margin-top:17px">
-   <div><div class="stat" id="homeTasks">0</div><div class="statlabel">Tasks remaining</div></div>
-   <div><div class="stat" id="homeNotes">0</div><div class="statlabel">Notes saved</div></div>
-   <div><div class="stat" id="homeEvents">0</div><div class="statlabel">Today's events</div></div>
+ <div class="welcome-head">
+  <div><div class="eyebrow" id="todayLabel">YOUR DAY</div><h1 id="greeting">Good morning.</h1><div class="muted small" id="liveClock">--:--</div></div>
+  <button class="iconbtn notification-shortcut" onclick="showPage('settings')" aria-label="Notifications">♧</button>
+ </div>
+ <div class="home-search"><span>⌕</span><input id="globalSearchInput" placeholder="Search events, tasks and notes" oninput="showPage('search');$('globalSearchInput').value=this.value;renderGlobalSearch()"></div>
+ <div class="card focus-summary">
+  <div class="eyebrow">YOUR DAY AT A GLANCE</div><h2>Make space for what matters.</h2>
+  <p class="small muted">A little progress today adds up.</p>
+  <div class="summary-stats">
+   <div><div class="stat" id="homeTasks">0</div><div class="statlabel">Tasks left</div></div>
+   <div><div class="stat" id="homeNotes">0</div><div class="statlabel">Notes</div></div>
+   <div><div class="stat" id="homeEvents">0</div><div class="statlabel">Events today</div></div>
   </div>
  </div>
  <div class="grid stats">
   <div class="card"><div class="statlabel">Daily progress</div><div class="stat" id="progressText">0%</div><div class="progress"><i id="progressBar"></i></div></div>
   <div class="card"><div class="statlabel">Habits completed</div><div class="stat" id="habitStat">0/0</div><div class="small">Today's check-ins</div></div>
  </div>
- <div class="card">
-  <div class="row"><h2>Quick actions</h2><span class="small">YOUR WORKSPACE</span></div>
-  <div class="actions">
-   <button class="btn primary" onclick="openEditor('note')">＋ Note</button>
-   <button class="btn" onclick="openEditor('task')">＋ Task</button>
-   <button class="btn" onclick="openEditor('event')">＋ Event</button>
-   <button class="btn" onclick="openEditor('habit')">＋ Habit</button><button class="btn" onclick="showPage('habits')">Habits & Goals</button>
-  </div>
- </div>
- <div class="card"><div class="row"><h2>Today's agenda</h2><button class="btn ghost" onclick="showPage('calendar')">Calendar →</button></div><div id="todayAgenda" class="list"></div></div>
- <div class="card"><div class="row"><h2>Tasks to focus on</h2><button class="btn ghost" onclick="showPage('tasks')">View all →</button></div><div id="homeTaskList" class="list"></div></div>
+ <div class="section-heading"><h2>Upcoming</h2><button class="text-action" onclick="showPage('calendar')">See calendar →</button></div>
+ <div id="todayAgenda" class="list"></div>
+ <div class="section-heading"><h2>My tasks</h2><button class="text-action" onclick="showPage('tasks')">See all →</button></div>
+ <div id="homeTaskList" class="list"></div>
  <div class="grid">
   <div class="card"><h2>Weather</h2><div id="homeWeather" class="muted">Add a city in Weather.</div><button class="btn ghost" onclick="showPage('weather')">Open weather →</button></div>
   <div class="card"><h2>Focus</h2><div class="stat" id="miniTimer">25:00</div><div class="small">Pomodoro session</div><button class="btn ghost" onclick="showPage('focus')">Start focus →</button></div>
@@ -217,19 +250,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
   <h2>Storage</h2><div class="small muted" id="storageInfo">Your information is saved on this device in this browser.</div><hr>
   <button class="btn danger" onclick="clearAllData()">Delete all NOVA data</button>
  </div>
- <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 5.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
+ <div class="card"><h2>About NOVA</h2><p class="muted small">NOVA 4.0 · Your personal life hub.<br>Designed for offline-first notes, tasks, calendar, schedule, habits and focus. Weather needs internet.</p></div>
 </section>
-<footer>NOVA 5.0 · Your day, organized.</footer>
+<footer>NOVA 4.0 · Your day, organized.</footer>
 </div>
 
 <nav class="nav"><div class="navinner">
- <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
- <button data-page="calendar" onclick="showPage('calendar')"><span>▦</span>Calendar</button>
- <button data-page="schedule" onclick="showPage('schedule')"><span>◷</span>Plan</button>
- <button data-page="notes" onclick="showPage('notes')"><span>▤</span>Notes</button>
- <button data-page="tasks" onclick="showPage('tasks')"><span>✓</span>Tasks</button>
- <button data-page="more" onclick="showPage('more')"><span>⋯</span>More</button>
-</div></nav>
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Today</button>
+  <button data-page="calendar" onclick="showPage('calendar')"><span>▦</span>Calendar</button>
+  <button data-page="notes" onclick="showPage('notes')"><span>▤</span>Notes</button>
+  <button data-page="more" onclick="showPage('more')"><span>♙</span>Profile</button>
+ </div></nav>
+ <button class="floating-add" onclick="openEditor('task')" aria-label="Add task">＋</button>
 
 <div class="modal" id="editorModal" onclick="if(event.target===this)closeEditor()">
  <div class="modalbox">
